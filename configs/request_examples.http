@@ -1,0 +1,32 @@
+@baseUrl = http://localhost:8080
+
+### Health
+GET {{baseUrl}}/healthz
+
+### Models
+GET {{baseUrl}}/v1/models
+
+### Chat completion
+POST {{baseUrl}}/v1/chat/completions
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "Give me 3 concise tips for reducing inference cost."
+    }
+  ],
+  "temperature": 0.2,
+  "max_tokens": 120
+}
+
+### Custom summarize endpoint
+POST {{baseUrl}}/api/summarize
+Content-Type: application/json
+
+{
+  "text": "vLLM improves throughput using optimizations such as PagedAttention. Teams often place vLLM behind a gateway to add product-specific controls.",
+  "style": "bullet",
+  "max_tokens": 100
+}
